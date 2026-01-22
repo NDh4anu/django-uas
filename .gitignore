@@ -1,0 +1,4 @@
+venv
+*.md 
+!README.md
+!DEMO_LENGKAP.md

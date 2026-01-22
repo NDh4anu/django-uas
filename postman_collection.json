@@ -1,0 +1,1071 @@
+{
+	"info": {
+		"_postman_id": "django-lms-uas-2026",
+		"name": "Django LMS - UAS Backend",
+		"description": "Comprehensive API testing collection for Django LMS Backend.\n\nFeatures tested:\n- JWT Authentication\n- Role-Based Access Control (RBAC)\n- Redis Cache\n- Redis Session\n- HTTP Status Codes\n\nCredentials:\n- Dosen: dosen_user / dosen123\n- Mahasiswa: student_user / student123",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Authentication",
+			"item": [
+				{
+					"name": "Register Dosen",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has user_id\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('user_id');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"dosen_user\",\n  \"password\": \"dosen123\",\n  \"role\": \"dosen\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new dosen (instructor) user"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Mahasiswa",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has user_id\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('user_id');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"student_user\",\n  \"password\": \"student123\",\n  \"role\": \"mahasiswa\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new student user"
+					},
+					"response": []
+				},
+				{
+					"name": "Login Dosen",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has token\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('token');",
+									"    pm.collectionVariables.set(\"token_dosen\", jsonData.token);",
+									"});",
+									"",
+									"pm.test(\"User has dosen role\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.user.role).to.eql('dosen');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"dosen_user\",\n  \"password\": \"dosen123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login as dosen and save token to collection variable"
+					},
+					"response": []
+				},
+				{
+					"name": "Login Mahasiswa",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has token\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('token');",
+									"    pm.collectionVariables.set(\"token_student\", jsonData.token);",
+									"});",
+									"",
+									"pm.test(\"User has mahasiswa role\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.user.role).to.eql('mahasiswa');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"student_user\",\n  \"password\": \"student123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login as student and save token to collection variable"
+					},
+					"response": []
+				},
+				{
+					"name": "Login Invalid Credentials (401)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
+									"});",
+									"",
+									"pm.test(\"Response has error message\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('detail');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"dosen_user\",\n  \"password\": \"wrongpassword\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Test login with wrong password - should return 401"
+					},
+					"response": []
+				}
+			],
+			"description": "Authentication endpoints for user registration and login"
+		},
+		{
+			"name": "2. Courses (CRUD)",
+			"item": [
+				{
+					"name": "List Courses (Public)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"});",
+									"",
+									"pm.test(\"Response time is acceptable\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/lms/courses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"lms",
+								"courses"
+							]
+						},
+						"description": "Get list of all courses (public endpoint, no auth required)\n\nThis endpoint is cached in Redis for 60 seconds."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Course by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has course data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData).to.have.property('title');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/lms/courses/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"lms",
+								"courses",
+								"1"
+							]
+						},
+						"description": "Get single course by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Course (Dosen)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 or 201\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"});",
+									"",
+									"pm.test(\"Response has course data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.title).to.eql('Backend Development');",
+									"    pm.collectionVariables.set(\"course_id\", jsonData.id);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token_dosen}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Backend Development\",\n  \"description\": \"UAS Final Project - Django Backend with JWT & Redis\",\n  \"instructor_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lms/courses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"lms",
+								"courses"
+							]
+						},
+						"description": "Create new course as dosen (should succeed with 201)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Course (Dosen)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Course updated\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.description).to.include('Updated');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token_dosen}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Backend Development\",\n  \"description\": \"Updated: Django Backend with JWT, RBAC, and Redis\",\n  \"instructor_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lms/courses/{{course_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"lms",
+								"courses",
+								"{{course_id}}"
+							]
+						},
+						"description": "Update existing course (dosen only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Course (Dosen)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {",
+									"    pm.response.to.have.status(204);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token_dosen}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/lms/courses/{{course_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"lms",
+								"courses",
+								"{{course_id}}"
+							]
+						},
+						"description": "Delete course (dosen/admin only)"
+					},
+					"response": []
+				}
+			],
+			"description": "CRUD operations for courses"
+		},
+		{
+			"name": "3. RBAC Demo",
+			"item": [
+				{
+					"name": "Student Create Course (403 Forbidden)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 403\", function () {",
+									"    pm.response.to.have.status(403);",
+									"});",
+									"",
+									"pm.test(\"Response has access denied message\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.detail).to.include('Access denied');",
+									"    pm.expect(jsonData.detail).to.include('mahasiswa');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token_student}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Unauthorized Course\",\n  \"description\": \"Student should not be able to create this\",\n  \"instructor_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lms/courses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"lms",
+								"courses"
+							]
+						},
+						"description": "Student attempts to create course - should be blocked with 403 Forbidden"
+					},
+					"response": []
+				},
+				{
+					"name": "No Auth Create Course (401 Unauthorized)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"No Auth Course\",\n  \"description\": \"No token provided\",\n  \"instructor_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lms/courses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"lms",
+								"courses"
+							]
+						},
+						"description": "Request without Authorization header - should return 401"
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Token (401 Unauthorized)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "invalid_token_12345",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Invalid Token Course\",\n  \"description\": \"Invalid JWT token\",\n  \"instructor_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lms/courses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"lms",
+								"courses"
+							]
+						},
+						"description": "Request with invalid JWT token - should return 401"
+					},
+					"response": []
+				},
+				{
+					"name": "Dosen Create Course (201 Success)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 or 201\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"});",
+									"",
+									"pm.test(\"Course created successfully\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.title).to.eql('Python Programming');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token_dosen}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Python Programming\",\n  \"description\": \"Dosen has permission to create courses\",\n  \"instructor_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lms/courses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"lms",
+								"courses"
+							]
+						},
+						"description": "Dosen creates course - should succeed with 201"
+					},
+					"response": []
+				}
+			],
+			"description": "Demonstration of Role-Based Access Control (RBAC)\n\nTests:\n- Student blocked from creating courses (403)\n- Missing authentication (401)\n- Invalid token (401)\n- Dosen successfully creates courses (201)"
+		},
+		{
+			"name": "4. HTTP Status Codes",
+			"item": [
+				{
+					"name": "200 OK - Get Courses",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/lms/courses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"lms",
+								"courses"
+							]
+						},
+						"description": "Successful GET request - 200 OK"
+					},
+					"response": []
+				},
+				{
+					"name": "201 Created - Create Course",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 or 201\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token_dosen}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Web Development\",\n  \"description\": \"Test 201 Created status\",\n  \"instructor_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lms/courses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"lms",
+								"courses"
+							]
+						},
+						"description": "Successful POST request - 201 Created"
+					},
+					"response": []
+				},
+				{
+					"name": "401 Unauthorized - No Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Test\",\n  \"description\": \"Test\",\n  \"instructor_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lms/courses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"lms",
+								"courses"
+							]
+						},
+						"description": "Request without authentication - 401 Unauthorized"
+					},
+					"response": []
+				},
+				{
+					"name": "403 Forbidden - Student Create Course",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 403\", function () {",
+									"    pm.response.to.have.status(403);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token_student}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Test\",\n  \"description\": \"Test\",\n  \"instructor_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lms/courses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"lms",
+								"courses"
+							]
+						},
+						"description": "Insufficient permissions - 403 Forbidden"
+					},
+					"response": []
+				},
+				{
+					"name": "404 Not Found - Invalid Course ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/lms/courses/99999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"lms",
+								"courses",
+								"99999"
+							]
+						},
+						"description": "Resource not found - 404 Not Found"
+					},
+					"response": []
+				}
+			],
+			"description": "Demonstration of proper HTTP status code usage:\n- 200 OK\n- 201 Created\n- 401 Unauthorized\n- 403 Forbidden\n- 404 Not Found"
+		},
+		{
+			"name": "5. Utilities",
+			"item": [
+				{
+					"name": "Test Redis Session",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Session created in Redis\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.session).to.eql('created');",
+									"    pm.expect(jsonData.message).to.include('Redis');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/test-redis",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"test-redis"
+							]
+						},
+						"description": "Test endpoint to verify Redis session storage"
+					},
+					"response": []
+				},
+				{
+					"name": "OpenAPI Schema",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has OpenAPI schema\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('openapi');",
+									"    pm.expect(jsonData).to.have.property('paths');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/openapi.json",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"openapi.json"
+							]
+						},
+						"description": "Get OpenAPI/Swagger schema"
+					},
+					"response": []
+				}
+			],
+			"description": "Utility endpoints for testing and documentation"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8003",
+			"type": "string"
+		},
+		{
+			"key": "token_dosen",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "token_student",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "course_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
